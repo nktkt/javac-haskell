@@ -1,0 +1,39 @@
+cabal-version:      2.4
+name:               javac-haskell
+version:            0.1.0.0
+synopsis:           Java subset compiler in Haskell
+build-type:         Simple
+
+library
+    hs-source-dirs:   src
+    exposed-modules:  Token
+                      Ast
+                      Lexer
+                      Parser
+                      Typecheck
+                      Interp
+                      Bytecode
+                      Compile
+                      VM
+                      JvmClass
+                      JvmCompile
+    build-depends:    base >= 4.14 && < 5
+    default-language: Haskell2010
+    ghc-options:      -Wall -Wno-unused-imports -Wno-unused-matches -Wno-name-shadowing
+
+executable javac
+    hs-source-dirs:   app
+    main-is:          Main.hs
+    build-depends:    base >= 4.14 && < 5,
+                      javac-haskell
+    default-language: Haskell2010
+    ghc-options:      -Wall -Wno-unused-imports
+
+test-suite javac-tests
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    build-depends:    base >= 4.14 && < 5,
+                      javac-haskell
+    default-language: Haskell2010
+    ghc-options:      -Wall -Wno-unused-imports -Wno-unused-matches
